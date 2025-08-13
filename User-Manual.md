@@ -59,4 +59,11 @@ This will fire an OSC message through UDP to a specified UDP server which is def
 You may have other events using Software commands that use the same Address. The WebUI should warn you of any events that have this. By itself, one event can trigger it on and the other event can trigger it off unless you set the **priority** field of one of them to prevent one event from cancelling another.
 
 ### OBS
-You must connect to OBS before you can set OBS commands. You only need to be connected to OBS to set the command's settings.
+You must connect to OBS before you can set OBS commands. You only need to be connected to OBS to set the command's settings. There are timed and one shot commands for setting mute on audio sources, switching scenes, and enabling scene items.
+
+### Moderation
+**There is already a !mod command for locking and unlocking events and plugins. This is more for bundling mod commands or hooking them to an OSC message.**
+You can set mod commands to lock specific events or plugins or everything. These can be timed or one shot as well.
+
+### Discord
+Currently only sends a message. Handy for stream online events when you want to announce you're live to your server. It works just like a response script. Call the Twitch API to get stream info and put into your message. You can also enable Use Link Button to create a button that links to your stream or anywhere else.
