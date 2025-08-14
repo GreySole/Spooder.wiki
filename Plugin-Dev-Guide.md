@@ -204,6 +204,58 @@ registerPluginApi(
 
 Register a custom endpoint on the Spooder's web server for your plugin. The given address will be accessible by `[Spooder Access URL]/plugin/api/[Plugin Name]/[Your Given Address]`
 
+### subscribeToModuleEvent
+
+```javascript
+subscribeToModuleEvent: (eventName: string, callback: Function)
+```
+
+Subscribes to an event specific to a module. This works for Twitch's tmi.js events. You can listen for a user getting banned using the "ban" event. 
+
+Here's the supported events:
+
+```javascript
+twitchEvents = [
+  'botmessage',
+  'messagedeleted',
+  'action',
+  'anongiftpaidupgrade',
+  'ban',
+  'cheer',
+  'clearchat',
+  'connected',
+  'connecting',
+  'disconnected',
+  'emoteonly',
+  'emotesets',
+  'followersonly',
+  'giftpaidupgrade',
+  'hosted',
+  'hosting',
+  'join',
+  'logon',
+  'mod',
+  'mods',
+  'part',
+  'r9kbeta',
+  'raided',
+  'raw_message',
+  'reconnect',
+  'resub',
+  'roomstate',
+  'slowmode',
+  'subgift',
+  'submysterygift',
+  'subscribers',
+  'subscription',
+  'timeout',
+  'unhost',
+  'unmod',
+  'vips',
+  'whisper',
+]
+```
+
 ### getActiveViewer
 
 ```javascript
