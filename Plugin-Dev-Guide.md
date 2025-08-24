@@ -133,9 +133,11 @@ The internal name of the plugin as it is named by its folder.
 modules: {
   stream, community, control;
 }
+
+getModule(moduleName:string)
 ```
 
-A collection of modules that are currently active on the running Spooder. For example, to call the Twitch API in your plugin. You would access `modules.stream.twitch` to find the API functions.
+A collection of modules that are currently active on the running Spooder. For example, to call the Twitch API in your plugin. Call getModule('twitch') to get access to the module's plugin functions.
 
 ### activePlugins
 
