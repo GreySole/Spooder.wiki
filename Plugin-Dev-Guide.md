@@ -264,14 +264,6 @@ getActiveViewer(req: express.Request)
 
 Use this within your registered API endpoint to validate a viewer using your plugin's public web page. Since we only support Twitch for now, this will output some basic user info such as user id, user name, and display name. Otherwise this will return undefined. You shouldn't worry much about it returning undefined since the public-bundle.js included with the web page should block access and have the user login to Twitch before going forward.
 
-### getAssetPath
-
-```javascript
-getAssetPath(assetPath: string)
-```
-
-Returns a path to one of your plugin's assets. Not to be confused with the getAssetPath function for overlays that returns a URL. getAssetPath will return a file path to be used with fs.
-
 ### getLocalFilePath
 
 ```javascript
@@ -399,25 +391,21 @@ sendOSC(address: string, …value: any)
 
 Send an OSC message to your plugin with however many arguments you want to put. Objects are automatically stringified to be parsed in command.js
 
-#### getAssetPath
+#### getAssetUrl
 
 ```javascript
-getAssetPath(path: string)
+getAssetUrl(assetPath: string)
 ```
 
-Generates a URL to your plugin's assets. Your set assets from pluginSettings can be put in directly to make a fetchable URL.
+Returns a URL to one of your plugin's assets.
 
-### Sending from command.js
-
-Sending messages from command.js is a little different than from the overlay:
-
-#### sendToTCP
+#### getApiUrl
 
 ```javascript
-sendToTCP(address: string, value: any, log: boolean)
+getApiUrl(apiPath: string)
 ```
 
-Instead of adding as many arguments as you want for the value, you can set an array. Like sendOSC, this will also stringify objects automatically. The "log" variable is to tell Spooder whether to also send a "/frontend/monitor" message to be visible in the Web UI's OSC Monitor.
+Returns a URL to one of your plugin's registered API endpoints. This will take the apiPath string and append the base url ([Spooder_Host_Url]/plugin/api/[Plugin_Name]/[apiPath])
 
 ---
 
